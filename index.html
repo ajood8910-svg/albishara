@@ -1,46 +1,59 @@
-<!DOCTYPE html><html lang=ar dir=rtl><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>AL-BISHARA | البشارة</title>
+<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>AL-BISHARA | البشارة</title>
 <style>
 :root{--b:#6d1f2f;--c:#2b2b2e;--l:#ddd3c2}*{box-sizing:border-box}
-body{margin:0;background:#faf6ee;color:var(--c);font:17px/1.9 Georgia,Amiri,serif}a{color:var(--b);text-decoration:none}
-header{border-bottom:2px solid var(--c);padding:18px;text-align:center}header h1{margin:0;letter-spacing:2px}
-nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:10px;border-bottom:1px solid var(--l)}
-main{max-width:860px;margin:auto;padding:20px}.card{border:1px solid var(--l);background:#fff;padding:16px;margin:14px 0}
+body{margin:0;background:#faf6ee;color:var(--c);font:18px/1.9 Georgia,Amiri,serif}a{color:var(--b);text-decoration:none}
+header{text-align:center;padding:24px 10px 10px;border-bottom:3px double var(--c)}header h1{margin:0;font-size:36px;letter-spacing:3px;font-weight:400}.m{font-size:13px;color:#777}
+nav{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:10px;border-bottom:1px solid var(--l);font-size:15px}
+main{max-width:900px;margin:auto;padding:20px}.hero{padding:30px 0;border-bottom:1px solid var(--l)}.hero h2{font-size:32px;line-height:1.4;margin:0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
+.card{border:1px solid var(--l);background:#fff;padding:16px;margin:12px 0}.g .card{margin:0}
 input,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid var(--l);font:inherit}
-.btn{background:var(--b);color:#fff;border:0;padding:8px 18px;font:inherit;cursor:pointer;margin:4px}
-.m{font-size:13px;color:#777}footer{text-align:center;padding:30px;border-top:2px solid var(--c);margin-top:40px;font-size:14px}
+.btn{background:var(--b);color:#fff;border:0;padding:9px 20px;font:inherit;cursor:pointer;margin:4px;display:inline-block}
+footer{text-align:center;padding:30px;border-top:3px double var(--c);margin-top:40px;font-size:14px}
 </style></head><body>
-<header><h1>AL-BISHARA | البشارة</h1><div class=m id=tg></div></header><nav id=nv></nav><main id=app></main>
-<footer>© AL-BISHARA</footer>
+<header><div class=m id=lg></div><h1>AL-BISHARA | البشارة</h1><div class=m id=tg></div></header><nav id=nv></nav><main id=app></main><footer id=ft></footer>
 <script>
-const K='bishara',$=s=>document.querySelector(s);
-let D=JSON.parse(localStorage[K]||'null')||{a:[],sup:[],fr:[],sub:[],iban:'',note:'',tag:'مجلة أدبية وثقافية مستقلة',pw:null,adm:'studio-x7k2'};
-let ok=false;const save=()=>localStorage[K]=JSON.stringify(D);
-const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const K='bishara',MAIL='info@arabic-researcher.com',$=s=>document.querySelector(s),V=i=>$('#'+i).value;
+let D=JSON.parse(localStorage[K]||'null')||{a:[],sup:[],fr:[],iban:'',note:'',pw:null,adm:'studio-x7k2'};D.sup=D.sup||[];D.fr=D.fr||[];
+let ok=false,L=localStorage.bl||'ar';const save=()=>localStorage[K]=JSON.stringify(D);
+const T={
+ar:{home:'الرئيسية',about:'عن المجلة',sub:'الاشتراك',sup:'الداعمون والأصدقاء',don:'تبرع',subm:'شارك بنص',tag:'مجلة أدبية وثقافية مستقلة من سراييفو',
+abx:'البشارة جسر بين العالم العربي والبلقان، ومقرها سراييفو. نقدّم أصواتاً عربية وأوروبية وعالمية في الأدب والثقافة.',
+sbx:'أرسل نصك إلينا بالبريد الإلكتروني. تخضع النصوص لتحرير هيئة المجلة قبل النشر.',snx:'اشترك لتصلك أعداد المجلة.',name:'الاسم',mail:'البريد',send:'إرسال',soon:'قريباً',none:'لا مقالات بعد',spt:'المؤسسات الداعمة',frd:'المؤسسات الصديقة',dnx:'ادعم استقلال المجلة'},
+en:{home:'Home',about:'About',sub:'Subscribe',sup:'Supporters & Friends',don:'Donate',subm:'Submit',tag:'An independent literary and cultural magazine from Sarajevo',
+abx:'AL-BISHARA is a bridge between the Arab world and the Balkans, based in Sarajevo, bringing Arab, European and international voices in literature and culture.',
+sbx:'Send us your text by email. Submissions are reviewed by the editorial board before publication.',snx:'Subscribe to receive the magazine.',name:'Name',mail:'Email',send:'Send',soon:'Coming soon',none:'No articles yet',spt:'Supporting institutions',frd:'Friendly institutions',dnx:'Support the magazine independence'},
+bs:{home:'Početna',about:'O časopisu',sub:'Pretplata',sup:'Podrška i prijatelji',don:'Doniraj',subm:'Pošalji tekst',tag:'Nezavisni književni i kulturni časopis iz Sarajeva',
+abx:'AL-BISHARA je most između arapskog svijeta i Balkana, sa sjedištem u Sarajevu, i donosi arapske, evropske i svjetske glasove iz književnosti i kulture.',
+sbx:'Pošaljite nam tekst e-poštom. Uredništvo ga pregleda prije objave.',snx:'Pretplatite se na časopis.',name:'Ime',mail:'E-pošta',send:'Pošalji',soon:'Uskoro',none:'Još nema članaka',spt:'Institucije podrške',frd:'Prijateljske institucije',dnx:'Podržite nezavisnost časopisa'}};
+const t=k=>T[L][k],E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const H=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const V=i=>$('#'+i).value;
-function lst(k){return D[k].map((x,i)=>`<div class=card>${E(x.n||x.t||x.e)} <span class=m>${E(x.u||x.au||x.m||'')}</span> <button class=btn onclick=del('${k}',${i})>حذف</button>${k=='a'?`<button class=btn onclick=ed(${i})>تعديل</button>`:''}</div>`).join('')}
-function r(){const p=location.hash.slice(1),A=$('#app');$('#tg').textContent=D.tag;
-$('#nv').innerHTML='<a href=#>الرئيسية</a><a href=#/subscribe>الاشتراك</a><a href=#/support>المؤسسات الداعمة والصديقة</a><a href=#/donate>تبرع</a>';
+const lst=k=>D[k].map((x,i)=>`<div class=card>${E(x.n||x.t)} <span class=m>${E(x.u||x.au||'')}</span> <button class=btn onclick=del('${k}',${i})>×</button>${k=='a'?`<button class=btn onclick=ed(${i})>✎</button>`:''}</div>`).join('');
+const lk=k=>D[k].map(x=>`<div class=card>${E(x.n)} <a href='${E(x.u||'#')}'>↗</a></div>`).join('')||`<p class=m>${t('soon')}</p>`;
+window.sl=l=>{localStorage.bl=L=l;r()};
+function r(){document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';const p=location.hash.slice(1),A=$('#app');
+$('#tg').textContent=t('tag');$('#lg').innerHTML=['ar','en','bs'].map(l=>`<a href=# onclick="sl('${l}');return false">${l.toUpperCase()}</a>`).join(' · ');
+$('#nv').innerHTML=`<a href=#>${t('home')}</a><a href=#/about>${t('about')}</a><a href=#/submit>${t('subm')}</a><a href=#/subscribe>${t('sub')}</a><a href=#/support>${t('sup')}</a><a href=#/donate>${t('don')}</a>`;
+$('#ft').innerHTML=`© AL-BISHARA · Sarajevo · <a href=mailto:${MAIL}>${MAIL}</a>`;
 if(p=='/'+D.adm)return adm(A);
-if(p=='/subscribe')A.innerHTML=`<h2>اشترك في المجلة</h2><div class=card><input id=sn placeholder=الاسم><input id=se placeholder=البريد><button class=btn onclick=sub()>اشترك</button></div>`;
-else if(p=='/support')A.innerHTML='<h2>المؤسسات الداعمة</h2>'+(D.sup.map(x=>`<div class=card>${E(x.n)} <a href='${E(x.u||'#')}'>رابط</a></div>`).join('')||'<p class=m>قريباً</p>')+'<h2>المؤسسات الصديقة</h2>'+(D.fr.map(x=>`<div class=card>${E(x.n)} <a href='${E(x.u||'#')}'>رابط</a></div>`).join('')||'<p class=m>قريباً</p>');
-else if(p=='/donate')A.innerHTML=`<h2>ادعم المجلة</h2><div class=card>${D.iban?E(D.note)+'<p>الحساب: '+E(D.iban)+'</p>':'<p class=m>سيُفتح باب التبرع قريباً</p>'}</div>`;
-else if(p.startsWith('/a/')){const a=D.a[+p.slice(3)];A.innerHTML=a?`<h2>${E(a.t)}</h2><p class=m>${E(a.au)}</p><div style=white-space:pre-wrap>${E(a.x)}</div>`:'';}
-else A.innerHTML=D.a.map((a,i)=>`<div class=card><h3><a href=#/a/${i}>${E(a.t)}</a></h3><span class=m>${E(a.au)}</span></div>`).reverse().join('')||'<p class=m>لا مقالات بعد</p>';}
-window.sub=()=>{if(!V('se'))return;D.sub.push({n:V('sn'),e:V('se')});save();$('#app').innerHTML='<p>شكراً لاشتراكك!</p>'};
+if(p=='/about')A.innerHTML=`<h2>${t('about')}</h2><p>${t('abx')}</p>`;
+else if(p=='/submit')A.innerHTML=`<h2>${t('subm')}</h2><p>${t('sbx')}</p><a class=btn href='mailto:${MAIL}?subject=Submission'>${MAIL}</a>`;
+else if(p=='/subscribe')A.innerHTML=`<h2>${t('sub')}</h2><p>${t('snx')}</p><div class=card><input id=sn placeholder='${t('name')}'><input id=se placeholder='${t('mail')}'><button class=btn onclick=sub()>${t('send')}</button></div>`;
+else if(p=='/support')A.innerHTML=`<h2>${t('spt')}</h2>${lk('sup')}<h2>${t('frd')}</h2>${lk('fr')}`;
+else if(p=='/donate')A.innerHTML=`<h2>${t('dnx')}</h2><div class=card>${D.iban?E(D.note)+'<p>IBAN: '+E(D.iban)+'</p>':'<p class=m>'+t('soon')+'</p>'}</div>`;
+else if(p.startsWith('/a/')){const a=D.a[+p.slice(3)];A.innerHTML=a?`<h2>${E(a.t)}</h2><p class=m>${E(a.au)}</p><div style=white-space:pre-wrap>${E(a.x)}</div>`:''}
+else{const a=D.a.map((x,i)=>`<div class=card><h3><a href=#/a/${i}>${E(x.t)}</a></h3><span class=m>${E(x.au)}</span></div>`).reverse();A.innerHTML=a.length?`<div class=hero>${a[0].replace('card','').replace('<h3>','<h2>').replace('</h3>','</h2>')}</div><div class=g>${a.slice(1).join('')}</div>`:`<div class=hero><h2>${t('about')}</h2><p>${t('abx')}</p></div><p class=m>${t('none')}</p>`}}
+window.sub=()=>{if(V('se'))location.href=`mailto:${MAIL}?subject=Subscribe&body=${encodeURIComponent(V('sn')+' '+V('se'))}`};
 async function adm(A){
-if(!D.pw)return A.innerHTML='<div class=card><h3>اختر كلمة السر (٨ أحرف فأكثر)</h3><input id=p type=password><button class=btn onclick=setpw()>اعتمد</button></div>';
-if(!ok)return A.innerHTML='<div class=card><h3>دخول</h3><input id=p type=password><button class=btn onclick=login()>دخول</button></div>';
-A.innerHTML=`<h2>لوحة التحكم</h2><div class=card><h3>مقال</h3><input id=ei type=hidden value=-1><input id=t placeholder=العنوان><input id=au placeholder=الكاتب><textarea id=x rows=8 placeholder=النص></textarea><button class=btn onclick=addA()>حفظ</button></div>${lst('a')}
-<div class=card><h3>مؤسسة داعمة / صديقة</h3><input id=n placeholder=الاسم><input id=u placeholder=الرابط><button class=btn onclick=addS('sup')>داعمة</button><button class=btn onclick=addS('fr')>صديقة</button></div><h3>الداعمة</h3>${lst('sup')}<h3>الصديقة</h3>${lst('fr')}
-<div class=card><h3>التبرع</h3><input id=ib placeholder='رقم الحساب' value='${E(D.iban)}'><textarea id=nt placeholder=ملاحظة>${E(D.note)}</textarea><input id=tgl value='${E(D.tag)}'><button class=btn onclick=cfg()>حفظ</button></div>
-<h3>المشتركون</h3>${lst('sub')}<button class=btn onclick='ok=false;r()'>خروج</button>`}
-window.setpw=async()=>{if(V('p').length<8)return alert('قصيرة');D.pw=await H(V('p'));ok=true;save();r()};
-window.login=async()=>{if(await H(V('p'))==D.pw){ok=true;r()}else alert('خطأ')};
+if(!D.pw)return A.innerHTML='<div class=card><h3>Password (8+)</h3><input id=p type=password><button class=btn onclick=setpw()>OK</button></div>';
+if(!ok)return A.innerHTML='<div class=card><input id=p type=password><button class=btn onclick=login()>OK</button></div>';
+A.innerHTML=`<h2>Admin</h2><div class=card><input id=ei type=hidden value=-1><input id=t placeholder=Title><input id=au placeholder=Author><textarea id=x rows=8 placeholder=Text></textarea><button class=btn onclick=addA()>Save</button></div>${lst('a')}<div class=card><input id=n placeholder=Name><input id=u placeholder=URL><button class=btn onclick=addS('sup')>Supporter</button><button class=btn onclick=addS('fr')>Friend</button></div>${lst('sup')}${lst('fr')}<div class=card><input id=ib placeholder=IBAN value='${E(D.iban)}'><textarea id=nt>${E(D.note)}</textarea><button class=btn onclick=cfg()>Save</button></div><button class=btn onclick='ok=false;r()'>Logout</button>`}
+window.setpw=async()=>{if(V('p').length<8)return alert('8+');D.pw=await H(V('p'));ok=true;save();r()};
+window.login=async()=>{if(await H(V('p'))==D.pw){ok=true;r()}else alert('X')};
 window.addA=()=>{const a={t:V('t'),au:V('au'),x:V('x')},i=+V('ei');i>=0?D.a[i]=a:D.a.push(a);save();r()};
 window.ed=i=>{const a=D.a[i];$('#t').value=a.t;$('#au').value=a.au;$('#x').value=a.x;$('#ei').value=i};
 window.addS=k=>{D[k].push({n:V('n'),u:V('u')});save();r()};
-window.del=(k,i)=>{if(confirm('حذف؟')){D[k].splice(i,1);save();r()}};
-window.cfg=()=>{D.iban=V('ib');D.note=V('nt');D.tag=V('tgl');save();r()};
+window.del=(k,i)=>{if(confirm('?')){D[k].splice(i,1);save();r()}};
+window.cfg=()=>{D.iban=V('ib');D.note=V('nt');save();r()};
 addEventListener('hashchange',r);r();
 </script></body></html>
